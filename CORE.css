@@ -1,0 +1,192 @@
+:root {
+    --g: #00ff88; /* Verde Neon 主 */
+    --g-d: #008844; /* Verde Escuro p/ Profundidade */
+    --p: #bc00ff; /* Roxo Neon */
+    --bg: #010103; /* Fundo Quase Preto */
+}
+
+* { 
+    -webkit-tap-highlight-color: transparent; 
+    outline: none; 
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg); 
+    color: #fff; 
+    font-family: 'Courier New', Courier, monospace; /* Fonte 'Tech' */
+    margin: 0; 
+    overflow-x: hidden; 
+    user-select: none;
+    /* Define a profundidade da cena para todo o site */
+    perspective: 1200px; 
+}
+
+/* === EFEITO TEXTO 3D GENÉRICO === */
+.t-3d {
+    text-transform: uppercase;
+    font-weight: 900;
+    color: #fff;
+    position: relative;
+    /* Múltiplas sombras criam a extrusão (volume) */
+    text-shadow: 
+        0 1px 0 #ccc, 0 2px 0 #c9c9c9, 0 3px 0 #bbb, 0 4px 0 #b9b9b9, 
+        0 5px 0 #aaa, 0 6px 1px rgba(0,0,0,.1), 0 0 5px rgba(0,0,0,.1), 
+        0 1px 3px rgba(0,0,0,.3), 0 3px 5px rgba(0,0,0,.2), 
+        0 5px 10px rgba(0,0,0,.25), 0 10px 10px rgba(0,0,0,.2), 
+        0 20px 20px rgba(0,0,0,.15),
+        /* Brilho Neon Base */
+        0 0 10px var(--g), 0 0 20px var(--g);
+    transition: transform 0.1s ease, text-shadow 0.1s ease;
+    transform-style: preserve-3d;
+}
+
+/* === HEADER === */
+header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 5%; background: rgba(0,0,0,0.95);
+    border-bottom: 2px solid var(--g); position: fixed;
+    width: 100%; top: 0; z-index: 2000;
+    box-shadow: 0 5px 20px rgba(0,255,136,0.2);
+}
+
+.v-lg-vr {
+    display: flex; align-items: center; gap: 15px;
+    transform-style: preserve-3d;
+}
+
+.n-lg { font-size: clamp(16px, 4vw, 22px); margin: 0; letter-spacing: 2px; }
+
+/* Logo Núcleo 3D */
+.c-3d-vr {
+    width: 30px; height: 30px; position: relative;
+    transform-style: preserve-3d; animation: r_vr 5s linear infinite;
+}
+.c-3d-vr div { position: absolute; width: 100%; height: 100%; border: 2px solid var(--g); background: rgba(0,0,0,0.5); }
+.f1 { transform: rotateY(0deg) translateZ(10px); }
+.f2 { transform: rotateY(90deg) translateZ(10px); border-color: var(--p); box-shadow: 0 0 15px var(--p); }
+
+@keyframes r_vr { from {transform:rotateX(0) rotateY(0)} to {transform:rotateX(360deg) rotateY(360deg)} }
+
+/* === MENU HAMBÚRGUER VR === */
+.h-trig-vr {
+    width: 35px; height: 28px; cursor: pointer;
+    position: relative; transform-style: preserve-3d;
+    transition: 0.3s;
+}
+.h-trig-vr:hover { transform: translateZ(10px); }
+
+.h-b {
+    width: 100%; height: 4px; background: var(--g);
+    position: absolute; 
+    /* Profundidade nas barras */
+    box-shadow: 0 3px 0 var(--g-d), 0 0 10px var(--g);
+    transition: 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+.h-b:nth-child(1) { top: 0; }
+.h-b:nth-child(2) { top: 12px; }
+.h-b:nth-child(3) { top: 24px; }
+
+/* Animação Ativa do Hambúrguer */
+.act .h-b { box-shadow: 0 0 15px var(--p); background: var(--p); }
+.act .h-b:nth-child(1) { transform: translateY(12px) rotate(135deg) translateZ(5px); }
+.act .h-b:nth-child(2) { opacity: 0; transform: scale(0); }
+.act .h-b:nth-child(3) { transform: translateY(-12px) rotate(-135deg) translateZ(5px); }
+
+/* === MENU BOX REALIDADE VISUAL === */
+#m-bx-vr {
+    position: fixed; top: 0; right: -100%; width: 300px; height: 100vh;
+    background: rgba(2,2,5,0.97); 
+    backdrop-filter: blur(10px);
+    border-left: 3px solid var(--g);
+    padding: 100px 20px; 
+    display: flex; flex-direction: column;
+    transition: right 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    z-index: 1500;
+    overflow-y: auto;
+    /* Perspectiva interna para os itens */
+    perspective: 800px; 
+}
+#m-bx-vr.active { right: 0; }
+
+.m-content { transform-style: preserve-3d; display: flex; flex-direction: column; gap: 15px; }
+
+.n-it-vr {
+    padding: 18px; 
+    background: linear-gradient(145deg, #0a0a0f, #000);
+    text-decoration: none;
+    border: 1px solid #222;
+    display: flex; align-items: center; gap: 15px;
+    font-size: 16px;
+    /* Inclinação base p/ efeito VR */
+    transform: rotateX(20deg) rotateY(-10deg) translateZ(0px);
+    transition: 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+/* Ícones e Emojis flutuantes */
+.n-it-vr i, .n-it-vr span { font-style: normal; font-size: 20px; transform: translateZ(10px); display: inline-block; }
+
+/* Volume 3D específico do texto do item */
+.n-it-vr.t-3d {
+    text-shadow: 
+        0 1px 0 #666, 0 2px 0 #555, 
+        0 5px 10px rgba(0,0,0,0.5),
+        0 0 8px var(--g);
+}
+
+.n-it-vr:hover {
+    /* Endireita e aproxima na Realidade Visual */
+    transform: rotateX(0deg) rotateY(0deg) translateZ(50px) scale(1.05);
+    background: var(--g);
+    border-color: #fff;
+    color: #000;
+    box-shadow: 0 10px 30px rgba(0,255,136,0.5);
+}
+.n-it-vr:hover.t-3d { text-shadow: none; color: #000; }
+.n-it-vr:hover i, .n-it-vr:hover span { transform: translateZ(20px) scale(1.2); }
+
+/* === CONTEÚDO PRINCIPAL VR === */
+main { margin-top: 90px; padding-bottom: 50px; transform-style: preserve-3d; }
+.sc-vr { padding: 10px 5% 30px; transform-style: preserve-3d; }
+
+.t-sc-vr { 
+    font-size: clamp(12px, 3vw, 15px); 
+    letter-spacing: 3px; 
+    margin-bottom: 15px;
+    display: inline-block;
+    /* Volume 3D com cor Roxa */
+    text-shadow: 
+        0 1px 0 #888, 0 2px 0 #777,
+        0 0 10px var(--p);
+}
+
+.crs-vr { 
+    display: flex; overflow-x: auto; gap: 15px; padding: 20px 0; 
+    scrollbar-width: none; transform-style: preserve-3d;
+}
+.crs-vr::-webkit-scrollbar { display: none; }
+
+.card-vr {
+    min-width: clamp(130px, 35vw, 170px); 
+    height: clamp(180px, 45vw, 230px);
+    background: #05050a; border: 1px solid #111;
+    flex-shrink: 0; cursor: pointer;
+    transition: 0.4s ease;
+    transform-style: preserve-3d;
+    position: relative;
+}
+.card-vr img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; transition: 0.3s; }
+
+.card-vr:hover {
+    transform: translateZ(30px) rotateY(10deg);
+    border-color: var(--g);
+    box-shadow: 0 15px 35px rgba(0,255,136,0.3);
+}
+.card-vr:hover img { opacity: 1; }
+
+/* === RESPONSIVIDADE === */
+@media (max-width: 480px) {
+    #m-bx-vr { width: 100%; border-left: none; border-bottom: 3px solid var(--g); height: auto; max-height: 80vh; padding: 70px 10px 20px;}
+    .n-it-vr { padding: 12px; font-size: 14px; transform: rotateX(10deg); }
+}
